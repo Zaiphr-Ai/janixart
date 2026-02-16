@@ -1,7 +1,7 @@
 export const siteConfig = {
-  name: "Demo Site",
-  url: "https://demo.example.com",
-  description: "A stunning demo site built with Astro, Tailwind, and GSAP.",
+  name: "Janix Art",
+  url: "https://janixart.pages.dev",
+  description: "Custom pet portraits in pencil — capturing the personality and spirit of your beloved companion with meticulous detail.",
 
   // Style direction — guides the overall feel
   // Options: "minimal", "bold-brutalist", "soft-organic", "dark-luxe",
@@ -10,24 +10,24 @@ export const siteConfig = {
   //          "monochrome-swiss", "neumorphic", "high-contrast-acid",
   //          "ethereal-glass", "cinematic-scroll", "p3-wide-gamut",
   //          "terminal-hacker"
-  style: "minimal" as const,
+  style: "warm-editorial" as const,
 
   // Fonts — swap these per demo (Google Fonts names)
   fonts: {
-    heading: "Space Grotesk",
-    body: "Inter",
-    mono: "JetBrains Mono",
+    heading: "Cormorant Garamond",
+    body: "Lato",
+    mono: "Source Code Pro",
   },
 
   // Colors — OKLCH values, used in @theme via CSS custom properties
   colors: {
-    primary: "oklch(0.55 0.18 250)",
-    secondary: "oklch(0.50 0.12 180)",
-    accent: "oklch(0.65 0.20 330)",
-    background: "oklch(0.98 0.005 250)",
-    foreground: "oklch(0.15 0.005 250)",
-    muted: "oklch(0.94 0.01 250)",
-    border: "oklch(0.88 0.015 250)",
+    primary: "oklch(0.25 0.02 30)",
+    secondary: "oklch(0.40 0.03 35)",
+    accent: "oklch(0.48 0.08 25)",
+    background: "oklch(0.98 0.005 60)",
+    foreground: "oklch(0.12 0.008 30)",
+    muted: "oklch(0.95 0.008 60)",
+    border: "oklch(0.88 0.012 55)",
   },
 };
 

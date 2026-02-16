@@ -1,0 +1,92 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const testimonials = [
+  {
+    quote:
+      "When I lost my golden retriever Bailey last year, I wanted something special to remember her by. Janix captured not just her likeness, but her gentle soul. Every time I look at the portrait, I see the love in her eyes. It's brought me so much comfort.",
+    author: "Sarah M.",
+    location: "Seattle",
+    petImage: "https://picsum.photos/seed/golden-happy-portrait/400/400",
+    petAlt: "Golden retriever Bailey with a warm, gentle expression",
+  },
+  {
+    quote:
+      "We commissioned a portrait of our two cats for our anniversary. The detail is absolutely stunning \u2014 every whisker, every bit of personality. It's the centerpiece of our living room and everyone who visits comments on it. Worth every penny.",
+    author: "Michael & Jen T.",
+    location: "Portland",
+    petImage: "https://picsum.photos/seed/two-cats-cuddling/400/400",
+    petAlt: "Two cats resting together with affectionate poses",
+  },
+  {
+    quote:
+      "I was nervous sending photos and hoping for the best, but Janix made the entire process so easy. The preliminary sketch was perfect, and the final portrait exceeded all expectations. Our dog Cooper looks so lifelike, you'd swear he was about to wag his tail!",
+    author: "Alicia R.",
+    location: "Vancouver",
+    petImage: "https://picsum.photos/seed/happy-dog-outdoor/400/400",
+    petAlt: "Happy dog Cooper outdoors with a bright, playful expression",
+  },
+];
+---
+
+<section id="testimonials" class:list={["bg-muted py-24", className]}>
+  <div class="container-fluid">
+    <!-- Header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <h2
+        class="text-fluid-3xl font-heading font-bold text-foreground text-balance"
+        data-animate="fade-up"
+        data-duration="0.8"
+      >
+        What Clients Say
+      </h2>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="mt-16 grid gap-8 md:grid-cols-3">
+      {
+        testimonials.map((testimonial, i) => (
+          <div
+            class="flex flex-col rounded-xl border border-border/60 bg-background p-8"
+            data-animate="fade-up"
+            data-delay={String(0.15 + i * 0.15)}
+          >
+            {/* Pet Photo */}
+            <div class="mb-6 flex justify-center">
+              <img
+                src={testimonial.petImage}
+                alt={testimonial.petAlt}
+                width="400"
+                height="400"
+                loading="lazy"
+                class="h-16 w-16 rounded-full object-cover border-2 border-border"
+              />
+            </div>
+
+            {/* Decorative Quote Mark */}
+            <span
+              class="mb-2 block font-heading text-5xl leading-none text-foreground/10"
+              aria-hidden="true"
+            >
+              &ldquo;
+            </span>
+
+            {/* Quote */}
+            <p class="flex-1 text-lg italic leading-relaxed text-foreground/70">
+              {testimonial.quote}
+            </p>
+
+            {/* Attribution */}
+            <p class="mt-6 text-sm font-semibold text-foreground">
+              &mdash; {testimonial.author}, <span class="font-normal text-foreground/50">{testimonial.location}</span>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

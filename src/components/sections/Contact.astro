@@ -1,0 +1,191 @@
+---
+import Button from "@/components/ui/Button.astro";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<section id="contact" class:list={["py-24", className]}>
+  <div class="container-fluid">
+    <!-- Header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <h2
+        class="text-fluid-3xl font-heading font-bold text-foreground text-balance"
+        data-animate="fade-up"
+        data-duration="0.8"
+      >
+        Start Your Commission
+      </h2>
+      <p
+        class="mx-auto mt-4 max-w-xl text-foreground/60 text-pretty"
+        data-animate="fade-up"
+        data-delay="0.15"
+      >
+        I'd love to hear about your pet and help you create a timeless portrait. Fill out the form
+        below and I'll respond within 24 hours.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <form
+      class="mx-auto mt-12 max-w-2xl space-y-6"
+      data-animate="fade-up"
+      data-delay="0.2"
+    >
+      <!-- Name & Email Row -->
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label for="name" class="mb-1.5 block text-sm font-semibold text-foreground">
+            Your Name <span class="text-accent">*</span>
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            class="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground/30 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+            placeholder="Jane Smith"
+          />
+        </div>
+        <div>
+          <label for="email" class="mb-1.5 block text-sm font-semibold text-foreground">
+            Email Address <span class="text-accent">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            class="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground/30 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+            placeholder="jane@example.com"
+          />
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div>
+        <label for="phone" class="mb-1.5 block text-sm font-semibold text-foreground">
+          Phone Number <span class="text-foreground/30 font-normal">(optional)</span>
+        </label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          class="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground/30 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          placeholder="(555) 123-4567"
+        />
+      </div>
+
+      <!-- Pet Name -->
+      <div>
+        <label for="pet-name" class="mb-1.5 block text-sm font-semibold text-foreground">
+          Pet's Name <span class="text-accent">*</span>
+        </label>
+        <input
+          type="text"
+          id="pet-name"
+          name="pet-name"
+          required
+          class="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground/30 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          placeholder="Bailey"
+        />
+      </div>
+
+      <!-- Pet Type & Size Row -->
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label for="pet-type" class="mb-1.5 block text-sm font-semibold text-foreground">
+            Pet Type
+          </label>
+          <select
+            id="pet-type"
+            name="pet-type"
+            class="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          >
+            <option value="">Select pet type</option>
+            <option value="dog">Dog</option>
+            <option value="cat">Cat</option>
+            <option value="horse">Horse</option>
+            <option value="rabbit">Rabbit</option>
+            <option value="bird">Bird</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="size" class="mb-1.5 block text-sm font-semibold text-foreground">
+            Preferred Size
+          </label>
+          <select
+            id="size"
+            name="size"
+            class="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          >
+            <option value="">Select a size</option>
+            <option value="8x10">8&times;10 Portrait Study ($285)</option>
+            <option value="11x14">11&times;14 Full Portrait ($425)</option>
+            <option value="16x20">16&times;20 Legacy Portrait ($685)</option>
+            <option value="unsure">Not Sure Yet</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tell Me About Your Pet -->
+      <div>
+        <label for="about-pet" class="mb-1.5 block text-sm font-semibold text-foreground">
+          Tell Me About Your Pet <span class="text-accent">*</span>
+        </label>
+        <textarea
+          id="about-pet"
+          name="about-pet"
+          rows="6"
+          required
+          class="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground/30 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          placeholder="What makes your pet special? Any specific poses, expressions, or details you'd like captured?"
+        ></textarea>
+      </div>
+
+      <!-- Photo Upload -->
+      <div>
+        <label for="photos" class="mb-1.5 block text-sm font-semibold text-foreground">
+          Photo Upload
+        </label>
+        <input
+          type="file"
+          id="photos"
+          name="photos"
+          multiple
+          accept="image/jpeg,image/png"
+          class="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground file:mr-4 file:rounded-md file:border-0 file:bg-primary/10 file:px-3 file:py-1 file:text-sm file:font-medium file:text-primary transition-colors focus:border-accent focus:outline-none"
+        />
+        <p class="mt-1.5 text-xs text-foreground/40">
+          Please upload 3-5 high-resolution photos (JPG or PNG, max 10MB each)
+        </p>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="pt-2">
+        <Button variant="primary" size="lg" class="w-full transition-transform hover:scale-[1.01]">
+          Send Inquiry
+        </Button>
+      </div>
+    </form>
+
+    <!-- Direct Email -->
+    <p
+      class="mt-8 text-center text-sm text-foreground/50"
+      data-animate="fade-in"
+      data-delay="0.4"
+    >
+      Prefer email? Reach me directly at
+      <a
+        href="mailto:hello@janixart.com"
+        class="font-medium text-accent transition-colors hover:text-primary"
+      >
+        hello@janixart.com
+      </a>
+    </p>
+  </div>
+</section>

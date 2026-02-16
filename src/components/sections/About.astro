@@ -1,0 +1,66 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<section id="about" class:list={["py-24", className]}>
+  <div class="container-fluid">
+    <div class="grid items-center gap-12 lg:grid-cols-5">
+      <!-- Text Column (60%) -->
+      <div class="lg:col-span-3">
+        <h2
+          class="text-fluid-2xl font-heading font-bold text-foreground text-balance"
+          data-animate="fade-up"
+          data-duration="0.9"
+        >
+          Capturing the Soul of Your Companion
+        </h2>
+
+        <p
+          class="mt-6 text-lg leading-relaxed text-foreground/70 text-pretty"
+          data-animate="fade-up"
+          data-delay="0.2"
+        >
+          For over a decade, I've dedicated myself to the art of pencil portraiture, specializing in
+          capturing the unique personality and spirit of beloved pets. Each portrait begins with
+          careful study of your photographs &mdash; observing the play of light on fur, the depth of
+          expression in their eyes, the subtle details that make your companion irreplaceable.
+        </p>
+
+        <p
+          class="mt-5 text-lg leading-relaxed text-foreground/70 text-pretty"
+          data-animate="fade-up"
+          data-delay="0.35"
+        >
+          Working exclusively in graphite pencil allows me to achieve the depth, texture, and
+          emotional nuance that brings each portrait to life. Every piece is hand-drawn on
+          archival-quality paper, ensuring your artwork will be cherished for generations.
+        </p>
+
+        <p
+          class="mt-5 text-lg leading-relaxed text-foreground/70 text-pretty"
+          data-animate="fade-up"
+          data-delay="0.5"
+        >
+          Based in the Pacific Northwest, I work with clients worldwide to create custom portraits
+          that celebrate the profound bond between people and their pets.
+        </p>
+      </div>
+
+      <!-- Image Column (40%) -->
+      <div class="lg:col-span-2" data-animate="fade-left" data-delay="0.3">
+        <img
+          src="https://picsum.photos/seed/pencil-artist-studio/600/750"
+          alt="Artist at work drawing a detailed pencil portrait in a warmly lit studio"
+          width="600"
+          height="750"
+          loading="lazy"
+          class="w-full rounded-lg border-2 border-border object-cover shadow-md"
+        />
+      </div>
+    </div>
+  </div>
+</section>

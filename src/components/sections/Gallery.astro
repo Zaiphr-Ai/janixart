@@ -1,0 +1,187 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+interface GalleryItem {
+  src: string;
+  alt: string;
+  category: string;
+}
+
+const galleryItems: GalleryItem[] = [
+  {
+    src: "https://picsum.photos/seed/golden-retriever-portrait/800/800",
+    alt: "Golden retriever portrait with soulful brown eyes and soft fur detail",
+    category: "dogs",
+  },
+  {
+    src: "https://picsum.photos/seed/tabby-cat-green-eyes/800/800",
+    alt: "Tabby cat with striking green eyes and detailed whiskers",
+    category: "cats",
+  },
+  {
+    src: "https://picsum.photos/seed/border-collie-portrait/800/800",
+    alt: "Border collie portrait with intense gaze and black and white markings",
+    category: "dogs",
+  },
+  {
+    src: "https://picsum.photos/seed/persian-cat-portrait/800/800",
+    alt: "Persian cat portrait with luxurious fur and calm expression",
+    category: "cats",
+  },
+  {
+    src: "https://picsum.photos/seed/labrador-puppy-face/800/800",
+    alt: "Labrador puppy close-up with curious expression and warm brown eyes",
+    category: "dogs",
+  },
+  {
+    src: "https://picsum.photos/seed/siamese-cat-blue/800/800",
+    alt: "Siamese cat with piercing blue eyes and elegant features",
+    category: "cats",
+  },
+  {
+    src: "https://picsum.photos/seed/horse-face-closeup/800/800",
+    alt: "Horse portrait with detailed mane and gentle dark eyes",
+    category: "other",
+  },
+  {
+    src: "https://picsum.photos/seed/german-shepherd-noble/800/800",
+    alt: "German shepherd portrait showing noble profile and alert ears",
+    category: "dogs",
+  },
+  {
+    src: "https://picsum.photos/seed/maine-coon-fluffy/800/800",
+    alt: "Maine coon cat with magnificent fur and regal bearing",
+    category: "cats",
+  },
+  {
+    src: "https://picsum.photos/seed/pet-portrait-bw-dog/800/800",
+    alt: "Black and white portrait of a hound with soulful expression",
+    category: "dogs",
+  },
+  {
+    src: "https://picsum.photos/seed/bunny-rabbit-soft/800/800",
+    alt: "Rabbit portrait with soft fur and attentive ears",
+    category: "other",
+  },
+  {
+    src: "https://picsum.photos/seed/pet-portrait-bw-cat/800/800",
+    alt: "Black and white cat portrait with dramatic lighting and sharp detail",
+    category: "cats",
+  },
+];
+
+const categories = ["all", "dogs", "cats", "other"];
+const categoryLabels: Record<string, string> = {
+  all: "All",
+  dogs: "Dogs",
+  cats: "Cats",
+  other: "Other Pets",
+};
+---
+
+<section id="gallery" class:list={["bg-muted py-24", className]}>
+  <div class="container-fluid">
+    <!-- Header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <h2
+        class="text-fluid-3xl font-heading font-bold text-foreground text-balance"
+        data-animate="fade-up"
+        data-duration="0.8"
+      >
+        Recent Commissions
+      </h2>
+      <p
+        class="mx-auto mt-4 max-w-xl text-foreground/60 text-pretty"
+        data-animate="fade-up"
+        data-delay="0.15"
+      >
+        Each portrait is a unique celebration of personality, rendered in graphite pencil with care
+        and precision.
+      </p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div
+      class="mt-10 flex flex-wrap items-center justify-center gap-2"
+      data-animate="fade-up"
+      data-delay="0.2"
+    >
+      {
+        categories.map((cat) => (
+          <button
+            class:list={[
+              "gallery-filter rounded-lg px-5 py-2 text-sm font-medium transition-all duration-200",
+              cat === "all"
+                ? "bg-accent text-background"
+                : "text-foreground/70 hover:bg-muted hover:text-foreground",
+            ]}
+            data-filter={cat}
+          >
+            {categoryLabels[cat]}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3" id="gallery-grid">
+      {
+        galleryItems.map((item, i) => (
+          <div
+            class="gallery-item group overflow-hidden rounded-xl border border-border/60 bg-background transition-all duration-300 hover:shadow-lg"
+            data-category={item.category}
+            data-animate="fade-up"
+            data-delay={String(0.1 + i * 0.08)}
+          >
+            <div class="overflow-hidden">
+              <img
+                src={item.src}
+                alt={item.alt}
+                width="800"
+                height="800"
+                loading={i < 3 ? "eager" : "lazy"}
+                class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+            <div class="p-4">
+              <p class="text-sm text-foreground/50">{item.alt}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterButtons = document.querySelectorAll(".gallery-filter");
+  const galleryItems = document.querySelectorAll(".gallery-item");
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+
+      // Update active button styles
+      filterButtons.forEach((b) => {
+        b.classList.remove("bg-accent", "text-background");
+        b.classList.add("text-foreground/70", "hover:bg-muted", "hover:text-foreground");
+      });
+      btn.classList.add("bg-accent", "text-background");
+      btn.classList.remove("text-foreground/70", "hover:bg-muted", "hover:text-foreground");
+
+      // Filter items
+      galleryItems.forEach((item) => {
+        const category = item.getAttribute("data-category");
+        if (filter === "all" || category === filter) {
+          (item as HTMLElement).style.display = "";
+        } else {
+          (item as HTMLElement).style.display = "none";
+        }
+      });
+    });
+  });
+</script>

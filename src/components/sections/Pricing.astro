@@ -1,0 +1,204 @@
+---
+import Button from "@/components/ui/Button.astro";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const tiers = [
+  {
+    name: "Portrait Study",
+    price: "$285",
+    size: '8" \u00d7 10"',
+    features: [
+      "Head and shoulders composition",
+      "Archival graphite on bristol",
+      "Single pet",
+    ],
+    ideal: "Capturing expression and personality",
+    popular: false,
+  },
+  {
+    name: "Full Portrait",
+    price: "$425",
+    size: '11" \u00d7 14"',
+    features: [
+      "Full body or environmental composition",
+      "Archival graphite on bristol",
+      "Single pet",
+    ],
+    ideal: "Dynamic poses and context",
+    popular: true,
+  },
+  {
+    name: "Legacy Portrait",
+    price: "$685",
+    size: '16" \u00d7 20"',
+    features: [
+      "Multiple pets or complex composition",
+      "Archival graphite on bristol",
+      "Up to 3 pets",
+    ],
+    ideal: "Family portraits and memorial pieces",
+    popular: false,
+  },
+];
+
+const faqs = [
+  {
+    question: "What photo quality do you need?",
+    answer:
+      "High-resolution photos (at least 1MB) with good lighting and sharp focus work best. I can work from multiple references to capture the perfect angle and expression.",
+  },
+  {
+    question: "How long does it take?",
+    answer:
+      "4-6 weeks from sketch approval to delivery. Rush orders may be available \u2014 contact me for details.",
+  },
+  {
+    question: "Do you offer revisions?",
+    answer:
+      "Yes! You'll review a preliminary sketch and can request adjustments before I begin the final portrait. Minor tweaks to the finished piece are included.",
+  },
+  {
+    question: "What if my pet has passed?",
+    answer:
+      "Memorial portraits are a specialty of mine. I approach each with deep care and sensitivity, honoring your companion's memory.",
+  },
+];
+---
+
+<section id="pricing" class:list={["bg-muted/40 py-24", className]}>
+  <div class="container-fluid">
+    <!-- Header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <h2
+        class="text-fluid-3xl font-heading font-bold text-foreground text-balance"
+        data-animate="fade-up"
+        data-duration="0.8"
+      >
+        Commission Pricing
+      </h2>
+      <p
+        class="mx-auto mt-4 max-w-xl text-foreground/60 text-pretty"
+        data-animate="fade-up"
+        data-delay="0.15"
+      >
+        Investment in a timeless heirloom that celebrates your beloved companion.
+      </p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="mx-auto mt-16 grid max-w-7xl gap-8 md:grid-cols-3">
+      {
+        tiers.map((tier, i) => (
+          <div
+            class:list={[
+              "relative flex h-full flex-col rounded-xl border bg-background p-8 transition-all duration-300 hover:shadow-lg",
+              tier.popular
+                ? "border-accent shadow-md hover:scale-[1.02]"
+                : "border-border/60 hover:-translate-y-1",
+            ]}
+            data-animate="scale"
+            data-delay={String(0.1 + i * 0.1)}
+          >
+            {/* Popular Badge */}
+            {tier.popular && (
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-semibold text-background">
+                Most Popular
+              </span>
+            )}
+
+            {/* Tier Name */}
+            <h3 class="font-heading text-lg font-semibold text-foreground">{tier.name}</h3>
+
+            {/* Price */}
+            <div class="mt-4">
+              <span class="text-fluid-2xl font-heading font-bold text-foreground">{tier.price}</span>
+            </div>
+
+            {/* Size */}
+            <p class="mt-2 text-sm font-medium text-foreground/50">{tier.size} portrait</p>
+
+            {/* Divider */}
+            <div class="my-6 h-px bg-border/50" />
+
+            {/* Features */}
+            <ul class="flex-1 space-y-3">
+              {tier.features.map((feature) => (
+                <li class="flex items-start gap-2 text-sm text-foreground/70">
+                  <svg
+                    class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                    stroke="currentColor"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            {/* Ideal For */}
+            <p class="mt-6 text-xs italic text-foreground/50">
+              Perfect for: {tier.ideal}
+            </p>
+
+            {/* CTA Button */}
+            <div class="mt-6">
+              <Button
+                variant={tier.popular ? "primary" : "outline"}
+                size="md"
+                href="#contact"
+                class="w-full"
+              >
+                Start Commission
+              </Button>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Additional Info -->
+    <div
+      class="mx-auto mt-12 max-w-3xl text-center"
+      data-animate="fade-up"
+      data-delay="0.35"
+    >
+      <p class="text-sm leading-relaxed text-foreground/60">
+        All portraits include: Digital proof, one round of revisions, certificate of authenticity,
+        and secure shipping.
+      </p>
+      <p class="mt-2 text-sm leading-relaxed text-foreground/60">
+        Add professional framing: <strong class="text-foreground/80">+$150</strong> (museum-quality
+        frame with UV-protective glass)
+      </p>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="mx-auto mt-20 max-w-4xl">
+      <h3
+        class="text-center text-fluid-xl font-heading font-bold text-foreground"
+        data-animate="fade-up"
+        data-delay="0.4"
+      >
+        Frequently Asked Questions
+      </h3>
+      <div class="mt-10 grid gap-8 md:grid-cols-2">
+        {
+          faqs.map((faq, i) => (
+            <div data-animate="fade-up" data-delay={String(0.4 + i * 0.1)}>
+              <h4 class="font-heading font-semibold text-foreground">{faq.question}</h4>
+              <p class="mt-2 text-sm leading-relaxed text-foreground/60">{faq.answer}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
